@@ -10,8 +10,6 @@ public class UserTokenSetting
     public int TokenId { get; set; }
     public Token Token { get; set; }
 
-    public decimal RightSpreadPercent { get; set; }
-    public decimal BackSpreadPercent { get; set; }
-
-    public bool IsActive { get; set; } = true;
+    public decimal RightSpreadPercent { get; set; } = 3;
+    public decimal BackSpreadPercent { get; set; } = 0.3m;
 }

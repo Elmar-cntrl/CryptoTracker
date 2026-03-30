@@ -143,3 +143,4 @@ C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\re
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\CryptoTracker.Api.pdb
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\CryptoTracker.Api.genruntimeconfig.cache
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\ref\CryptoTracker.Api.dll
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\CryptoTracker.Api.sourcelink.json

@@ -118,9 +118,6 @@ namespace CryptoTracker.Api.Migrations
                     b.Property<decimal>("BackSpreadPercent")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
                     b.Property<decimal>("RightSpreadPercent")
                         .HasColumnType("decimal(18,2)");
 
