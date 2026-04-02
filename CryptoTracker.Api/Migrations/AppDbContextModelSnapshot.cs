@@ -50,6 +50,45 @@ namespace CryptoTracker.Api.Migrations
                     b.ToTable("PriceSnapshots");
                 });
 
+            modelBuilder.Entity("CryptoTracker.Api.Entities.SpreadAlert", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("JupiterPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MexcPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("SpreadPercent")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TokenId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("SpreadAlerts");
+                });
+
             modelBuilder.Entity("CryptoTracker.Api.Entities.Token", b =>
                 {
                     b.Property<int>("Id")
@@ -80,6 +119,52 @@ namespace CryptoTracker.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tokens");
+                });
+
+            modelBuilder.Entity("CryptoTracker.Api.Entities.Trade", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BuyExchange")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("EndAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ProfitAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ProfitPercent")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("SellExchange")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("StartAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TokenId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Trades");
                 });
 
             modelBuilder.Entity("CryptoTracker.Api.Entities.User", b =>
@@ -135,6 +220,44 @@ namespace CryptoTracker.Api.Migrations
                         .IsUnique();
 
                     b.ToTable("UserTokenSettings");
+                });
+
+            modelBuilder.Entity("CryptoTracker.Api.Entities.SpreadAlert", b =>
+                {
+                    b.HasOne("CryptoTracker.Api.Entities.Token", "Token")
+                        .WithMany()
+                        .HasForeignKey("TokenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CryptoTracker.Api.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Token");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CryptoTracker.Api.Entities.Trade", b =>
+                {
+                    b.HasOne("CryptoTracker.Api.Entities.Token", "Token")
+                        .WithMany()
+                        .HasForeignKey("TokenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CryptoTracker.Api.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Token");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("CryptoTracker.Api.Entities.UserTokenSetting", b =>

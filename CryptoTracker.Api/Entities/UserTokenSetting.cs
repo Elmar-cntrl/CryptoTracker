@@ -11,5 +11,5 @@ public class UserTokenSetting
     public Token Token { get; set; }
 
     public decimal RightSpreadPercent { get; set; } = 3;
-    public decimal BackSpreadPercent { get; set; } = 0.3m;
+    public decimal BackSpreadPercent { get; set; } = 100;
 }

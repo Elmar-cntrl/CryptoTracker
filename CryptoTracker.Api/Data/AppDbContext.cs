@@ -14,6 +14,8 @@ public class AppDbContext : DbContext
     public DbSet<Token> Tokens { get; set; }
     public DbSet<UserTokenSetting> UserTokenSettings { get; set; }
     public DbSet<PriceSnapshot> PriceSnapshots { get; set; }
+    public DbSet<Trade> Trades { get; set; }
+    public DbSet<SpreadAlert> SpreadAlerts { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -144,3 +144,8 @@ C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\Cr
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\CryptoTracker.Api.genruntimeconfig.cache
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\ref\CryptoTracker.Api.dll
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\obj\Debug\net8.0\CryptoTracker.Api.sourcelink.json
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll
