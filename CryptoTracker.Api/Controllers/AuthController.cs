@@ -20,7 +20,7 @@ public class AuthController : ControllerBase
         _jwt = jwt;
     }
 
-    // REGISTER
+    // REGIST
     [HttpPost("register")]
     public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto dto)
     {
@@ -42,7 +42,7 @@ public class AuthController : ControllerBase
         return Ok(new AuthResponseDto { Token = token });
     }
 
-    // LOGIN
+    // LOG
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponseDto>> Login(LoginDto dto)
     {

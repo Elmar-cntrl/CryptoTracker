@@ -12,22 +12,27 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 🔌 DB
+//
+// DATABASE
+//
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// ======================= OPTIONS =======================
+//
+// OPTIONS
+//
 builder.Services.Configure<MonitoringOptions>(
     builder.Configuration.GetSection("Monitoring"));
 
-// 🔐 JWT Service
+//
+// JWT
+//
 builder.Services.AddScoped<JwtService>();
 
-// 🔐 AUTHENTICATION
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]);
+        var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!);
 
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -40,15 +45,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
             IssuerSigningKey = new SymmetricSecurityKey(key)
         };
-        
-        // 🔥 важно для SignalR
+
+        // SignalR support
         options.Events = new JwtBearerEvents
         {
             OnMessageReceived = context =>
             {
                 var accessToken = context.Request.Query["access_token"];
-
                 var path = context.HttpContext.Request.Path;
+
                 if (!string.IsNullOrEmpty(accessToken) &&
                     path.StartsWithSegments("/hubs/notifications"))
                 {
@@ -60,23 +65,34 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// ======================= SIGNALR =======================
+//
+// SIGNALR
+//
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<IUserIdProvider, UserIdProvider>();
 
-// ======================= SERVICES =======================
+//
+// HTTP CLIENTS
+//
 builder.Services.AddHttpClient<JupiterPriceService>();
 builder.Services.AddHttpClient<MexcPriceService>();
 
+//
+// SERVICES
+//
 builder.Services.AddSingleton<SpreadCalculator>();
 builder.Services.AddScoped<NotificationService>();
-
 builder.Services.AddHostedService<PriceMonitorService>();
+builder.Services.AddSingleton<TradeCalculator>();
 
-// Controllers
+//
+// CONTROLLERS
+//
 builder.Services.AddControllers();
 
-// Swagger + JWT support
+//
+// SWAGGER
+//
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -87,7 +103,7 @@ builder.Services.AddSwaggerGen(options =>
         Scheme = "bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Вставь токен: Bearer {your JWT}"
+        Description = "JWT: Bearer {token}"
     });
 
     options.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -105,22 +121,48 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
-builder.Services.AddSingleton<TradeCalculator>();
+
+//
+// CORS (ВАЖНО ДЛЯ AWS)
+//
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendCors", policy =>
+    {
+        policy
+            .WithOrigins(
+                "http://localhost:5173",
+                "http://13.49.64.201"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
-// Swagger
-// ======================= MIDDLEWARE =======================
+//
+// SWAGGER
+//
 app.UseSwagger();
 app.UseSwaggerUI();
 
-// Middleware
-app.UseHttpsRedirection();
+//
+// ❗ ВАЖНО: HTTPS ОТКЛЮЧЕН (иначе будет ломаться на AWS без SSL)
+//
+/* app.UseHttpsRedirection(); */
 
-app.UseAuthentication(); // 🔥 ОБЯЗАТЕЛЬНО ПЕРЕД Authorization
+//
+// PIPELINE
+//
+app.UseCors("FrontendCors");
+
+app.UseAuthentication();
 app.UseAuthorization();
 
-// ======================= ROUTES =======================
+//
+// ROUTES
+//
 app.MapControllers();
 app.MapHub<NotificationHub>("/hubs/notifications");
 

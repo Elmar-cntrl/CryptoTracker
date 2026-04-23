@@ -18,8 +18,7 @@ public class AdminTokenController : ControllerBase
     {
         _context = context;
     }
-
-    // 📥 Получить все токены
+    
     [HttpGet]
     public async Task<ActionResult<List<TokenReadDto>>> GetAll()
     {
@@ -37,8 +36,7 @@ public class AdminTokenController : ControllerBase
 
         return Ok(tokens);
     }
-
-    // 🔍 Получить токен по id
+    
     [HttpGet("{id}")]
     public async Task<ActionResult<TokenReadDto>> GetById(int id)
     {
@@ -57,8 +55,7 @@ public class AdminTokenController : ControllerBase
 
         return Ok(dto);
     }
-
-    // ➕ Добавить токен
+    
     [HttpPost]
     public async Task<ActionResult<TokenReadDto>> Create(TokenCreateDto dto)
     {
@@ -86,8 +83,7 @@ public class AdminTokenController : ControllerBase
 
         return Ok(readDto);
     }
-
-    // 📝 Обновить токен
+    
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, TokenCreateDto updated)
     {
@@ -113,8 +109,7 @@ public class AdminTokenController : ControllerBase
 
         return Ok(dto);
     }
-
-    // ❌ Удалить токен
+    
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

@@ -23,8 +23,7 @@ public class AlertController : ControllerBase
     {
         return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
     }
-
-    // ✅ История уведомлений пользователя
+    
     [HttpGet]
     public async Task<ActionResult<List<AlertReadDto>>> GetMyAlerts()
     {
@@ -53,8 +52,7 @@ public class AlertController : ControllerBase
 
         return Ok(alerts);
     }
-
-    // ✅ Очистить историю уведомлений
+    
     [HttpDelete("clear")]
     public async Task<IActionResult> Clear()
     {

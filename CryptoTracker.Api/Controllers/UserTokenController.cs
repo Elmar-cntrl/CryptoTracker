@@ -24,6 +24,25 @@ public class UserTokenController : ControllerBase
     {
         return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
     }
+    
+    
+    // ✅ Получить все доступные токены (не только отслеживаемые)
+    [HttpGet("all")]
+    public async Task<ActionResult<List<object>>> GetAllTokens()
+    {
+        var tokens = await _context.Tokens
+            .Where(t => t.IsActive) // если хочешь только активные, иначе убери этот фильтр
+            .Select(t => new 
+            {
+                t.Id,
+                t.Symbol,
+                t.Name,       // если есть имя токена
+                t.IsActive
+            })
+            .ToListAsync();
+
+        return Ok(tokens);
+    }
 
     // ✅ Получить все токены пользователя (отслеживаемые токены)
     [HttpGet]

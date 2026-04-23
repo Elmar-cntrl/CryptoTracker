@@ -27,8 +27,7 @@ public class TradeController : ControllerBase
     {
         return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
     }
-
-    // ✅ Добавить сделку
+    
     [HttpPost]
     public async Task<ActionResult<TradeReadDto>> Create(TradeCreateDto dto)
     {
@@ -77,8 +76,7 @@ public class TradeController : ControllerBase
             CreatedAt = trade.CreatedAt
         });
     }
-
-    // ✅ Получить все сделки пользователя
+    
     [HttpGet]
     public async Task<ActionResult<List<TradeReadDto>>> GetMyTrades()
     {
@@ -109,8 +107,7 @@ public class TradeController : ControllerBase
 
         return Ok(trades);
     }
-
-    // ✅ Удалить сделку
+    
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

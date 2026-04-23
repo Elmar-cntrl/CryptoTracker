@@ -20,8 +20,7 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
-        // UserTokenSetting связи
+        
         modelBuilder.Entity<UserTokenSetting>()
             .HasOne(x => x.User)
             .WithMany(x => x.TokenSettings)
@@ -34,7 +33,7 @@ public class AppDbContext : DbContext
             .HasForeignKey(x => x.TokenId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // уникальность: пользователь не может дважды добавить один токен
+        //польз не может дважды добавить одну и туже монету
         modelBuilder.Entity<UserTokenSetting>()
             .HasIndex(x => new { x.UserId, x.TokenId })
             .IsUnique();

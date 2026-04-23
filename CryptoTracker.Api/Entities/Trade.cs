@@ -13,10 +13,10 @@ public class Trade
     public decimal StartAmount { get; set; } // было
     public decimal EndAmount { get; set; }   // стало
 
-    public decimal ProfitAmount { get; set; } // прибыль или убыток (может быть минус)
+    public decimal ProfitAmount { get; set; } // прибль или убыт
     public decimal ProfitPercent { get; set; }
 
-    public string BuyExchange { get; set; }  // "Jupiter" / "MEXC"
+    public string BuyExchange { get; set; }  // юпит/мекс
     public string SellExchange { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

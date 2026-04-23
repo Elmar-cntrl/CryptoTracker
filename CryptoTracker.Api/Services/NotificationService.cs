@@ -22,7 +22,7 @@ public class NotificationService
     {
         Console.WriteLine($"[{dto.Type}] {dto.TokenSymbol} | Spread: {dto.SpreadPercent:F2}%");
 
-        // сохраняем в базу
+        // сохр в базу
         var token = await _context.Tokens.FirstOrDefaultAsync(x => x.Symbol == dto.TokenSymbol);
 
         if (token != null)
@@ -42,7 +42,7 @@ public class NotificationService
             await _context.SaveChangesAsync();
         }
 
-        // отправляем по SignalR
+        // отправляем по сигналR
         await _hub.Clients.User(userId.ToString())
             .SendAsync("SpreadAlert", dto);
     }

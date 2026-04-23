@@ -103,8 +103,8 @@ public class PriceMonitorService : BackgroundService
 
                         decimal diffPercent = calculator.CalculateSpreadPercent(jPrice, mPrice);
                         Console.Write($" | Spread={diffPercent:F2}%");
-
-                        // Для удобства читаемости
+                        
+                        
                         if (mPrice > jPrice)
                             Console.WriteLine("  → RIGHT CHECK");
                         else
@@ -126,7 +126,7 @@ public class PriceMonitorService : BackgroundService
                                         SetCooldown(key);
 
                                         Console.WriteLine(
-                                            $"   🔔 RIGHT ALERT -> userId={s.UserId} | threshold={s.RightSpreadPercent}% | spread={diffPercent:F2}%");
+                                            $"   RIGHT ALERT -> userId={s.UserId} | threshold={s.RightSpreadPercent}% | spread={diffPercent:F2}%");
 
                                         await notifier.SendToUserAsync(s.UserId, new SpreadAlertDto
                                         {
@@ -141,14 +141,14 @@ public class PriceMonitorService : BackgroundService
                                     else
                                     {
                                         Console.WriteLine(
-                                            $"   ⏳ RIGHT COOLDOWN -> userId={s.UserId}");
+                                            $"   RIGHT COOLDOWN -> userId={s.UserId}");
                                     }
                                 }
                             }
                             // BACK SPREAD
                             else
                             {
-                                if (Math.Abs(diffPercent) <= s.BackSpreadPercent || mPrice <= jPrice)
+                                if (Math.Abs(diffPercent) >= s.BackSpreadPercent)
                                 {
                                     string key = $"{s.UserId}:{token.Id}:BACK";
 
@@ -157,7 +157,7 @@ public class PriceMonitorService : BackgroundService
                                         SetCooldown(key);
 
                                         Console.WriteLine(
-                                            $"   🔔 BACK ALERT -> userId={s.UserId} | threshold={s.BackSpreadPercent}% | spread={diffPercent:F2}%");
+                                            $"   BACK ALERT -> userId={s.UserId} | threshold={s.BackSpreadPercent}% | spread={diffPercent:F2}%");
 
                                         await notifier.SendToUserAsync(s.UserId, new SpreadAlertDto
                                         {
@@ -172,7 +172,7 @@ public class PriceMonitorService : BackgroundService
                                     else
                                     {
                                         Console.WriteLine(
-                                            $"   ⏳ BACK COOLDOWN -> userId={s.UserId}");
+                                            $"   BACK COOLDOWN -> userId={s.UserId}");
                                     }
                                 }
                             }

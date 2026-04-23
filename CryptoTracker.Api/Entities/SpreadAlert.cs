@@ -15,7 +15,7 @@ public class SpreadAlert
 
     public decimal SpreadPercent { get; set; }
 
-    public string Type { get; set; } // RightSpread / BackSpread
+    public string Type { get; set; } // прям обр спред
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

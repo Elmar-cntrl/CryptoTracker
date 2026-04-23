@@ -32,14 +32,14 @@ public class MexcPriceService
             {
                 if (dataElement.TryGetProperty("fairPrice", out var fairPriceElement))
                 {
-                    // ✅ fairPrice может быть числом
+                    
                     if (fairPriceElement.ValueKind == JsonValueKind.Number &&
                         fairPriceElement.TryGetDecimal(out decimal price))
                     {
                         return price;
                     }
-
-                    // ✅ иногда может быть строкой
+                    
+                    
                     if (fairPriceElement.ValueKind == JsonValueKind.String &&
                         decimal.TryParse(fairPriceElement.GetString(), out decimal priceFromString))
                     {

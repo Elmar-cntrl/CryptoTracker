@@ -18,16 +18,14 @@ public class AdminUserController : ControllerBase
     {
         _context = context;
     }
-
-    // 📥 Получить всех пользователей
+    
     [HttpGet]
     public async Task<ActionResult<List<User>>> GetAll()
     {
         var users = await _context.Users.ToListAsync();
         return Ok(users);
     }
-
-    // 🔍 Получить пользователя по id
+    
     [HttpGet("{id}")]
     public async Task<ActionResult<User>> GetById(int id)
     {
@@ -38,8 +36,7 @@ public class AdminUserController : ControllerBase
 
         return Ok(user);
     }
-
-    // ➕ Создать пользователя (админом)
+    
     [HttpPost]
     public async Task<ActionResult<User>> Create(User user)
     {
@@ -50,8 +47,7 @@ public class AdminUserController : ControllerBase
 
         return Ok(user);
     }
-
-    // 📝 Изменить роль
+    
     [HttpPut("{id}/role")]
     public async Task<IActionResult> UpdateRole(int id, [FromBody] string role)
     {
@@ -66,8 +62,7 @@ public class AdminUserController : ControllerBase
 
         return Ok(user);
     }
-
-    // ❌ Удалить пользователя
+    
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

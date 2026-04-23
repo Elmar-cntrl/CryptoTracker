@@ -33,7 +33,7 @@ public class JupiterPriceService
 
         var result = new Dictionary<string, decimal>();
 
-        // ❗ Jupiter возвращает объект напрямую, без "data"
+        // Jupiter возвращает объект напрямую, без "data"
         foreach (var tokenProp in doc.RootElement.EnumerateObject())
         {
             string id = tokenProp.Name;
