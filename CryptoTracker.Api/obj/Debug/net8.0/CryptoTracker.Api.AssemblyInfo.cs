@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CryptoTracker.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56d42798c54164b4d2b7d6b41f50ee5a0f75cb69")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66d407eacd7ff88f9955d20a93295450e1e9ddd8")]
 [assembly: System.Reflection.AssemblyProductAttribute("CryptoTracker.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CryptoTracker.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

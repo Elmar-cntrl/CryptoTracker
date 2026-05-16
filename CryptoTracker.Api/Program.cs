@@ -132,6 +132,7 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(
                 "http://localhost:5173",
+                "http://localhost:3000",
                 "http://13.49.64.201"
             )
             .AllowAnyHeader()
@@ -165,5 +166,12 @@ app.UseAuthorization();
 //
 app.MapControllers();
 app.MapHub<NotificationHub>("/hubs/notifications");
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    db.Database.Migrate();
+}
 
 app.Run();

@@ -149,3 +149,7 @@ C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Mi
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\Newtonsoft.Json.dll
 C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\out\appsettings.Development.json
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\out\appsettings.json
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\out\CryptoTracker.Api.deps.json
+C:\Users\elmar\RiderProjects\CryptoTracker\CryptoTracker.Api\bin\Debug\net8.0\out\CryptoTracker.Api.runtimeconfig.json
